@@ -1,0 +1,80 @@
+{
+  "scenario_id": "usage_scenario",
+  "name": "使用场景推荐",
+  "description": "根据用户的使用场景推荐适合的手机",
+  "version": "1.0.0",
+  "enabled": true,
+  "keywords": [
+    "适合",
+    "推荐",
+    "用来",
+    "场景",
+    "游戏",
+    "拍照",
+    "办公",
+    "学习",
+    "老人",
+    "学生"
+  ],
+  "examples": [
+    "推荐一款适合玩游戏的手机",
+    "哪款手机拍照比较好",
+    "适合老人用的手机有哪些"
+  ],
+  "slots": [
+    {
+      "name": "usage_type",
+      "type": "enum",
+      "options": [
+        "gaming",
+        "photography",
+        "business",
+        "study",
+        "elderly",
+        "student",
+        "general"
+      ],
+      "required": true,
+      "extraction_source": [
+        "user_input"
+      ],
+      "prompt_on_missing": "请问您主要用手机做什么？",
+      "multi_value": false
+    },
+    {
+      "name": "price_range",
+      "type": "object",
+      "required": false,
+      "extraction_source": [
+        "user_input",
+        "user_profile"
+      ],
+      "multi_value": false
+    },
+    {
+      "name": "brand_preference",
+      "type": "entity_brand",
+      "required": false,
+      "extraction_source": [
+        "user_input",
+        "user_profile"
+      ],
+      "fuzzy_match_threshold": 0.8
+    }
+  ],
+  "business_rules": [],
+  "dependencies": {
+    "depends_on": [],
+    "conditional_trigger": null
+  },
+  "metadata": {
+    "author": "product_team",
+    "created_at": "2026-01-13",
+    "tags": [
+      "recommendation",
+      "usage",
+      "mobile"
+    ],
+    "priority": 6
+  }
+}

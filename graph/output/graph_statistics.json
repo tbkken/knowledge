@@ -1,0 +1,22 @@
+{
+  "nodes": {
+    "Product": 1200,
+    "Category": 8,
+    "Storage": 7,
+    "PriceRange": 6,
+    "RatingLevel": 5,
+    "Brand": 1
+  },
+  "relationships": {
+    "COMPETES_WITH": 122250,
+    "SIMILAR_TO": 74174,
+    "BELONGS_TO_CATEGORY": 1200,
+    "PRODUCED_BY": 1200,
+    "IN_PRICE_RANGE": 1200,
+    "HAS_STORAGE": 1200,
+    "HAS_RATING_LEVEL": 1125,
+    "HAS_CATEGORY": 8
+  },
+  "total_nodes": 1227,
+  "total_relationships": 202357
+}

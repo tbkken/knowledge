@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "task-orchestrator"
+version = "0.1.0"
+description = "智能任务编排系统 - AI驱动的MCP工具编排框架"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "orchestrator"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+anthropic = "^0.75.0"
+click = "^8.1.0"
+pyyaml = "^6.0"
+pydantic = "^2.0"
+rich = "^13.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-asyncio = "^0.21.0"
+pytest-mock = "^3.11.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+orchestrator = "orchestrator.cli:main"

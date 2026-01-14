@@ -1,0 +1,42 @@
+# 感知输入模块配置文件
+
+# Redis配置 - 会话存储
+redis:
+  host: 192.168.33.10
+  port: 6379
+  password: "123456"
+  db: 0
+
+# MySQL配置 - 用户画像
+mysql:
+  host: 192.168.33.10
+  port: 3306
+  user: root
+  password: "123456"
+  database: huawei_mall
+
+# Neo4j配置 - 知识图谱
+neo4j:
+  uri: bolt://192.168.33.10:7687
+  user: neo4j
+  password: "12345678"
+  database: neo4j
+
+# LLM配置 - 大模型调用
+llm:
+  base_url: https://api.poe.com/v1
+  api_key: G7VW-c1iJ-ZhDLlvDLeSp19YnKy_75Ros2_N_6ooY6w
+  model: gemini-3-flash
+  timeout: 1000  # 超时时间（秒）
+
+# 感知模块配置
+perception:
+  confidence_threshold: 0.7  # 意图识别置信度阈值
+  fuzzy_match_threshold: 0.8  # 模糊匹配阈值
+  max_clarification_per_session: 3  # 单会话最大澄清次数
+  max_clarification_per_slot: 2  # 单槽位最大澄清次数
+
+# 日志配置
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

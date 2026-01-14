@@ -1,0 +1,90 @@
+{
+  "scenario_id": "phone_price_comparison",
+  "name": "手机比价",
+  "description": "查询特定手机型号在各大电商平台的价格",
+  "version": "1.0.0",
+  "enabled": true,
+  "keywords": [
+    "比价",
+    "价格",
+    "多少钱",
+    "哪里买",
+    "便宜",
+    "最低价"
+  ],
+  "examples": [
+    "华为 X7 在哪个平台买最便宜",
+    "帮我比较一下小米14的价格",
+    "查一下iPhone 15 Pro在京东和淘宝的价格"
+  ],
+  "slots": [
+    {
+      "name": "product_model",
+      "type": "entity_mobile_phone",
+      "required": true,
+      "extraction_source": [
+        "user_input",
+        "context_history"
+      ],
+      "prompt_on_missing": "请问您具体想对比哪款手机的价格？",
+      "validation": {
+        "pattern": "^[A-Z_]+$"
+      },
+      "fuzzy_match_threshold": 0.8
+    },
+    {
+      "name": "platform",
+      "type": "enum",
+      "options": [
+        "JD",
+        "TMALL",
+        "PDD",
+        "SUNING"
+      ],
+      "required": false,
+      "extraction_source": [
+        "user_input",
+        "user_profile"
+      ],
+      "default_strategy": "load_from_user_profile",
+      "multi_value": true
+    },
+    {
+      "name": "compare_mode",
+      "type": "enum",
+      "options": [
+        "all",
+        "lowest",
+        "highest"
+      ],
+      "required": false,
+      "extraction_source": [
+        "user_input"
+      ],
+      "multi_value": false
+    }
+  ],
+  "business_rules": [
+    {
+      "rule_id": "rule_001",
+      "rule_type": "exclusion",
+      "condition": "product_model.brand == 'Apple' AND platform == 'GooglePlay'",
+      "error_message": "苹果手机暂不支持在 Google Play 购买。",
+      "severity": "error"
+    }
+  ],
+  "dependencies": {
+    "depends_on": [],
+    "conditional_trigger": null
+  },
+  "metadata": {
+    "author": "product_team",
+    "created_at": "2026-01-01",
+    "tags": [
+      "e-commerce",
+      "price",
+      "mobile"
+    ],
+    "priority": 10
+  }
+}

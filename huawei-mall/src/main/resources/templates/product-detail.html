@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product.productName} + ' - 华为商城'">商品详情 - 华为商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>华为商城</h1>
+            </div>
+            <nav class="nav">
+                <a href="/">首页</a>
+                <a href="#" class="active">商品详情</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content product-detail-page">
+        <div class="container">
+            <div class="detail-layout">
+                <!-- Left: Product Detail -->
+                <div class="product-detail-main">
+                    <!-- Product Basic Info -->
+                    <div class="product-detail-header">
+                        <div class="product-detail-image">
+                            <div class="placeholder-image-large">
+                                <span>📱</span>
+                            </div>
+                        </div>
+                        <div class="product-detail-info">
+                            <h1 class="product-title" th:text="${product.productName}">产品名称</h1>
+                            <div class="product-subtitle" th:if="${productDetail != null}"
+                                 th:text="${productDetail.description}">
+                                产品描述
+                            </div>
+                            <div class="product-price-section">
+                                <div class="price-label">价格</div>
+                                <div class="price-value" th:text="${'¥' + product.price}">¥0</div>
+                            </div>
+                            <div class="product-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">评分：</span>
+                                    <span class="rating-large">
+                                        <span class="star">★</span>
+                                        <span th:text="${product.rating}">5.0</span>
+                                    </span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">销量：</span>
+                                    <span th:text="${product.salesCount + '件'}">0件</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">库存：</span>
+                                    <span th:text="${product.stock + '件'}">0件</span>
+                                </div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary">立即购买</button>
+                                <button class="btn btn-secondary">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Specifications -->
+                    <div class="product-specifications" th:if="${productDetail != null}">
+                        <h2>产品规格</h2>
+                        <div class="specs-content">
+                            <p th:utext="${#strings.replace(productDetail.specifications, ',', '<br/>')}">
+                                规格参数
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Product Reviews -->
+                    <div class="product-reviews">
+                        <h2>用户评价 <span class="count" th:text="${'(' + reviewCount + ')'}">（0）</span></h2>
+                        <div class="reviews-list">
+                            <div th:each="review : ${reviews}" class="review-item">
+                                <div class="review-header">
+                                    <span class="review-user" th:text="${review.userName}">用户名</span>
+                                    <span class="review-rating">
+                                        <span th:each="i : ${#numbers.sequence(1, review.rating)}" class="star">★</span>
+                                        <span th:each="i : ${#numbers.sequence(1, 5 - review.rating)}" class="star-empty">☆</span>
+                                    </span>
+                                    <span class="review-date" th:text="${#temporals.format(review.createdAt, 'yyyy-MM-dd HH:mm')}">
+                                        2024-01-01 12:00
+                                    </span>
+                                </div>
+                                <div class="review-content" th:text="${review.content}">
+                                    评论内容
+                                </div>
+                                <div class="review-helpful" th:if="${review.helpfulCount > 0}">
+                                    <span th:text="${review.helpfulCount + ' 人觉得有用'}">0 人觉得有用</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: QA Section -->
+                <div class="product-qa-sidebar">
+                    <div class="qa-section">
+                        <h3>常见问答 <span class="count" th:text="${'(' + qaCount + ')'}">（0）</span></h3>
+                        <div class="qa-list">
+                            <div th:each="qa : ${qaList}" class="qa-item">
+                                <div class="qa-question">
+                                    <span class="qa-icon">Q:</span>
+                                    <span th:text="${qa.question}">问题内容</span>
+                                </div>
+                                <div class="qa-answer">
+                                    <span class="qa-icon">A:</span>
+                                    <div class="qa-answer-content">
+                                        <span th:text="${qa.answer}">回答内容</span>
+                                        <div class="qa-answer-author">
+                                            <span th:text="${qa.answerUserName}">回答者</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 华为商城演示系统 | Powered by Spring Boot 3.x</p>
+        </div>
+    </footer>
+</body>
+</html>

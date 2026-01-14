@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华为商城 - 首页</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>华为商城</h1>
+            </div>
+            <nav class="nav">
+                <a href="/">首页</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Category Sections -->
+            <div th:each="entry : ${categoryProducts}" class="category-section">
+                <div class="category-header">
+                    <h2 th:text="${entry.key}">分类名称</h2>
+                    <span class="category-subtitle">精选产品</span>
+                </div>
+
+                <div class="product-grid">
+                    <div th:each="product : ${entry.value}" class="product-card">
+                        <a th:href="@{/product/{id}(id=${product.productId})}" class="product-link">
+                            <div class="product-image">
+                                <div class="placeholder-image">
+                                    <span>📱</span>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name" th:text="${product.productName}">产品名称</h3>
+                                <div class="product-price">
+                                    <span class="price" th:text="${'¥' + product.price}">¥0</span>
+                                </div>
+                                <div class="product-meta">
+                                    <span class="rating">
+                                        <span class="star">★</span>
+                                        <span th:text="${product.rating}">5.0</span>
+                                    </span>
+                                    <span class="sales" th:text="${product.salesCount + '人付款'}">0人付款</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 华为商城演示系统 | Powered by Spring Boot 3.x</p>
+        </div>
+    </footer>
+</body>
+</html>

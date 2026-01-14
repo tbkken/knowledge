@@ -1,0 +1,271 @@
+fangx@DESKTOP-9KANETA MINGW64 ~/ClaudeCodeProjects/knowledge
+$ python -m perception_module.example
+日志文件: logs\perception_module.log
+
+================================================================================
+                               感知输入模块 - 多场景意图识别测试
+================================================================================
+
+正在初始化感知输入模块...
+感知输入模块初始化完成！
+
+开始运行 22 个测试用例...
+
+
+[测试 1/22] 商品参数查询
+  输入: 我想了解华为 X7 的参数
+  预期场景: product_spec_query
+  识别场景: product_spec_query
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - attribute: 参数 (来源: user_input, 置信度: 0.85)
+  耗时: 16779ms
+
+[测试 2/22] 商品参数查询 - 具体属性
+  输入: 小米14的摄像头怎么样
+  预期场景: product_spec_query
+  识别场景: product_spec_query, product_introduction
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - attribute: 摄像头 (来源: user_input, 置信度: 0.85)
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - info_type: 摄像头 (来源: user_input, 置信度: 0.85)
+  耗时: 23587ms
+
+[测试 3/22] 价格查询
+  输入: 华为 X7 多少钱
+  预期场景: price_query
+  识别场景: phone_price_comparison
+  结果: [错误] 识别错误
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - platform: ['JD', 'TMALL', 'PDD'] (来源: user_input, 置信度: 0.85)
+  耗时: 18451ms
+
+[测试 4/22] 价格查询 - 指定平台
+  输入: iPhone 15 Pro在京东卖多少钱
+  预期场景: price_query
+  识别场景: price_query
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - platform: 京东 (来源: user_input, 置信度: 0.85)
+  耗时: 10617ms
+
+[测试 5/22] 手机比价
+  输入: 华为 X7 在哪个平台买最便宜
+  预期场景: phone_price_comparison
+  识别场景: phone_price_comparison
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - compare_mode: 最便宜 (来源: user_input, 置信度: 0.85)
+    - platform: ['JD', 'TMALL', 'PDD'] (来源: user_profile, 置信度: 0.75)
+  耗时: 21572ms
+
+[测试 6/22] 手机比价 - 多平台
+  输入: 帮我比较一下小米14在京东和淘宝的价格
+  预期场景: phone_price_comparison
+  识别场景: phone_price_comparison
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - platform: 京东和淘宝 (来源: user_input, 置信度: 0.85)
+    - compare_mode: 比较 (来源: user_input, 置信度: 0.85)
+  耗时: 9850ms
+
+[测试 7/22] 商品对比
+  输入: 华为 X7 和小米14哪个好
+  预期场景: product_comparison
+  识别场景: product_comparison
+  结果: [正确] 识别正确
+  槽位:
+    - product_model_1: 378 (来源: user_input, 置信度: 0.75)
+    - product_model_2: 378 (来源: user_input, 置信度: 0.75)
+  耗时: 12919ms
+
+[测试 8/22] 商品对比 - 具体维度
+  输入: iPhone 15和iPhone 15 Pro拍照有什么区别
+  预期场景: product_comparison
+  识别场景: product_comparison, product_spec_query
+  结果: [正确] 识别正确
+  槽位:
+    - product_model_1: 378 (来源: user_input, 置信度: 0.75)
+    - product_model_2: 378 (来源: user_input, 置信度: 0.75)
+    - comparison_dimension: 拍照 (来源: user_input, 置信度: 0.85)
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - attribute: 拍照 (来源: user_input, 置信度: 0.85)
+  耗时: 18237ms
+
+[测试 9/22] 商品介绍
+  输入: 华为 X7 怎么样
+  预期场景: product_introduction
+  识别场景: product_introduction
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+  耗时: 16546ms
+
+[测试 10/22] 商品介绍 - 特点
+  输入: 给我介绍一下小米14的亮点
+  预期场景: product_introduction
+  识别场景: product_introduction
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - info_type: 亮点 (来源: user_input, 置信度: 0.85)
+  耗时: 8288ms
+
+[测试 11/22] 使用场景推荐 - 游戏
+  输入: 推荐一款适合玩游戏的手机
+  预期场景: usage_scenario
+  识别场景: usage_scenario, purchase_recommendation
+  结果: [正确] 识别正确
+  槽位:
+    - usage_type: 玩游戏 (来源: user_input, 置信度: 0.85)
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_input, 置信度: 0.85)
+  槽位:
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_input, 置信度: 0.85)
+    - priority: 玩游戏 (来源: user_input, 置信度: 0.85)
+  耗时: 24544ms
+
+[测试 12/22] 使用场景推荐 - 拍照
+  输入: 哪款手机拍照比较好
+  预期场景: usage_scenario
+  识别场景: purchase_recommendation, usage_scenario
+  结果: [正确] 识别正确
+  槽位:
+    - priority: 拍照 (来源: user_input, 置信度: 0.85)
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_input, 置信度: 0.85)
+  槽位:
+    - usage_type: 拍照 (来源: user_input, 置信度: 0.85)
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_input, 置信度: 0.85)
+  耗时: 19291ms
+
+[测试 13/22] 使用场景推荐 - 老人
+  输入: 适合老人用的手机有哪些
+  预期场景: usage_scenario
+  识别场景: purchase_recommendation, usage_scenario
+  结果: [正确] 识别正确
+  槽位:
+    - priority: 老人 (来源: user_input, 置信度: 0.85)
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_input, 置信度: 0.85)
+  槽位:
+    - usage_type: 老人 (来源: user_input, 置信度: 0.85)
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_input, 置信度: 0.85)
+  耗时: 24775ms
+
+[测试 14/22] 库存查询
+  输入: 华为 X7 还有货吗
+  预期场景: stock_query
+  识别场景: stock_query
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - platform: ['JD', 'TMALL', 'PDD'] (来源: user_input, 置信度: 0.85)
+  耗时: 19986ms
+
+[测试 15/22] 库存查询 - 指定颜色
+  输入: 小米14黑色在京东有现货吗
+  预期场景: stock_query
+  识别场景: stock_query
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - platform: 京东 (来源: user_input, 置信度: 0.85)
+    - color: 黑色 (来源: user_input, 置信度: 0.85)
+  耗时: 14402ms
+
+[测试 16/22] 促销活动查询
+  输入: 华为 X7 有什么优惠活动
+  预期场景: promotion_query
+  识别场景: promotion_query
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - promotion_type: 优惠活动 (来源: user_input, 置信度: 0.85)
+    - platform: ['JD', 'TMALL', 'PDD'] (来源: user_input, 置信度: 0.85)
+  耗时: 15192ms
+
+[测试 17/22] 促销活动查询 - 优惠券
+  输入: iPhone 15 Pro有优惠券吗
+  预期场景: promotion_query
+  识别场景: promotion_query
+  结果: [正确] 识别正确
+  槽位:
+    - product_model: 378 (来源: user_input, 置信度: 0.75)
+    - promotion_type: 优惠券 (来源: user_input, 置信度: 0.85)
+    - platform: ['JD', 'TMALL', 'PDD'] (来源: user_input, 置信度: 0.85)
+  耗时: 19028ms
+
+[测试 18/22] 品牌信息查询
+  输入: 华为品牌怎么样
+  预期场景: brand_info_query
+  识别场景: brand_info_query
+  结果: [正确] 识别正确
+  槽位:
+    - brand: 华为 (来源: user_input, 置信度: 0.95)
+  耗时: 20800ms
+
+[测试 19/22] 品牌信息查询 - 产品线
+  输入: 小米有哪些手机系列
+  预期场景: brand_info_query
+  识别场景: brand_info_query
+  结果: [正确] 识别正确
+  槽位:
+    - brand: 小米 (来源: user_input, 置信度: 0.85)
+    - info_type: 手机系列 (来源: user_input, 置信度: 0.85)
+  耗时: 8352ms
+
+[测试 20/22] 购买建议 - 预算
+  输入: 3000-4000元买什么手机好
+  预期场景: purchase_recommendation
+  识别场景: purchase_recommendation
+  结果: [正确] 识别正确
+  槽位:
+    - price_range: 3000-4000元 (来源: user_input, 置信度: 0.85)
+  耗时: 13583ms
+
+[测试 21/22] 购买建议 - 性价比
+  输入: 帮我推荐一款性价比高的手机
+  预期场景: purchase_recommendation
+  识别场景: purchase_recommendation
+  结果: [正确] 识别正确
+  槽位:
+    - priority: 性价比 (来源: user_input, 置信度: 0.85)
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_profile, 置信度: 0.75)
+  耗时: 13919ms
+
+[测试 22/22] 购买建议 - 对比选择
+  输入: 华为和小米哪个更值得买
+  预期场景: purchase_recommendation
+  识别场景: purchase_recommendation, product_comparison
+  结果: [正确] 识别正确
+  槽位:
+    - brand_preference: ['华为', '小米'] (来源: user_input, 置信度: 0.85)
+    - price_range: {'min': 0.0, 'max': 100000.0} (来源: user_profile, 置信度: 0.75)
+  槽位:
+    - product_model_1: 378 (来源: user_input, 置信度: 0.85)
+    - product_model_2: 378 (来源: user_input, 置信度: 0.75)
+    - comparison_dimension: 值得买 (来源: user_input, 置信度: 0.85)
+  耗时: 26566ms
+
+================================================================================
+                                     测试结果统计
+================================================================================
+
+总测试数: 22
+识别正确: 21
+识别错误: 1
+准确率: 95.5%
+
+性能统计:
+平均耗时: 需要查看日志文件进行详细分析
+
+================================================================================
+                                      测试完成
+================================================================================
